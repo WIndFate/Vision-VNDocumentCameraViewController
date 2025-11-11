@@ -183,7 +183,7 @@
             }
             
             
-            UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"只能识别英文" message:self.recognizeText preferredStyle:UIAlertControllerStyleAlert];
+            UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"识别结果（支持中英文）" message:self.recognizeText preferredStyle:UIAlertControllerStyleAlert];
             
             //add cancel button；
             [alertController addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
@@ -194,7 +194,8 @@
         }
     }];
 
-//    request.recognitionLanguages = @[@"ja-JP"];
+    // 支持中文简体、中文繁体和英文
+    request.recognitionLanguages = @[@"zh-Hans", @"zh-Hant", @"en-US"];
     request.recognitionLevel = VNRequestTextRecognitionLevelAccurate;
     [handler performRequests:@[request] error:nil];
     
